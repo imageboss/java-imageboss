@@ -18,7 +18,7 @@ if [ ! -f build.gradle.kts ]; then
   exit 1
 fi
 
-CURRENT_VERSION=$(grep '^version\s*=' build.gradle.kts | sed -E 's/version\s*=\s*"(.*)"/\1/')
+CURRENT_VERSION=$(grep '^version' build.gradle.kts | head -n1 | awk -F'"' '{print $2}')
 BASE_VERSION="${CURRENT_VERSION%-SNAPSHOT}"
 
 IFS='.' read -r MAJOR MINOR PATCH <<< "$BASE_VERSION"
