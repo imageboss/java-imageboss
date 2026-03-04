@@ -34,11 +34,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
-      - name: Install Gradle
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gradle
-
-      - name: Run tests
-        run: gradle test --no-daemon
+      - name: Run tests with Gradle 9.3.1
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: 9.3.1
+          arguments: test --no-daemon
 
