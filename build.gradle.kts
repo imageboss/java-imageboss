@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "me.imageboss"
-version = "0.1.0"
+version = "1.0.0"
 
 java {
     // Java 17 as both source and target
