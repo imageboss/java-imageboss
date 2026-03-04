@@ -91,24 +91,28 @@ signing {
     }
 }
 
-// Configure New Maven Central Publishing (Nmcp) to use the Central Portal
-nmcpAggregation {
-    centralPortal {
-        // Create a token in https://central.sonatype.com/ and expose it via env vars
-        username = System.getenv("CENTRAL_PORTAL_USERNAME")
-            ?: error("CENTRAL_PORTAL_USERNAME is not set")
-        password = System.getenv("CENTRAL_PORTAL_PASSWORD")
-            ?: error("CENTRAL_PORTAL_PASSWORD is not set")
+// Configure New Maven Central Publishing (Nmcp) to use the Central Portal.
+// This is only required when actually publishing a release (locally or in a
+// dedicated release workflow), not for regular CI test runs.
+val centralPortalUser = System.getenv("CENTRAL_PORTAL_USERNAME")
+val centralPortalPass = System.getenv("CENTRAL_PORTAL_PASSWORD")
 
-        // Let the user release from the portal UI after validation
-        publishingType = "USER_MANAGED"
-        publicationName = "imageboss-java:${project.version}"
+if (!centralPortalUser.isNullOrBlank() && !centralPortalPass.isNullOrBlank()) {
+    nmcpAggregation {
+        centralPortal {
+            username = centralPortalUser
+            password = centralPortalPass
+
+            // Let the user release from the portal UI after validation
+            publishingType = "USER_MANAGED"
+            publicationName = "imageboss-java:${project.version}"
+        }
     }
-}
 
-dependencies {
-    // Aggregate this project’s publications for Nmcp
-    nmcpAggregation(project(":"))
+    dependencies {
+        // Aggregate this project’s publications for Nmcp
+        nmcpAggregation(project(":"))
+    }
 }
 
 
