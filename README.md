@@ -10,7 +10,7 @@ Add the dependency
 
 ```kotlin
 dependencies {
-    implementation("me.imageboss:imageboss-java:0.1.0-SNAPSHOT")
+    implementation("me.imageboss:imageboss-java:1.0.0")
 }
 ```
 
@@ -20,7 +20,7 @@ dependencies {
 <dependency>
   <groupId>me.imageboss</groupId>
   <artifactId>imageboss-java</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 
