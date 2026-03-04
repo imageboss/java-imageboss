@@ -4,7 +4,7 @@ Java URL builder for [ImageBoss](https://imageboss.me), with Java 17+ and Kotlin
 
 ## Installation
 
-Add the dependency (coordinates may change before the first public release):
+Add the dependency
 
 ### Gradle (Kotlin DSL)
 

@@ -50,7 +50,14 @@ echo "New version:     $NEW_VERSION"
 sed -i.bak -E "s/version\s*=\s*\"[^\"]+\"/version = \"$NEW_VERSION\"/" build.gradle.kts
 rm build.gradle.kts.bak
 
+# Keep README dependency snippet in sync with the new version, if it references the old one.
+if [ -f README.md ]; then
+  sed -i.bak -E "s/${CURRENT_VERSION//./\\.}/${NEW_VERSION//./\\.}/g" README.md || true
+  rm README.md.bak
+fi
+
 git add build.gradle.kts
+git add README.md 2>/dev/null || true
 git commit -m "release: v${NEW_VERSION}"
 git tag "v${NEW_VERSION}"
 
@@ -58,9 +65,9 @@ git push origin HEAD
 git push origin "v${NEW_VERSION}"
 
 if [ -x "./gradlew" ]; then
-  ./gradlew publish
+  ./gradlew publishAggregationToCentralPortal
 else
-  gradle publish
+  gradle publishAggregationToCentralPortal
 fi
 
 if command -v gh >/dev/null 2>&1; then

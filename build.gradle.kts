@@ -3,6 +3,9 @@ plugins {
     `maven-publish`
     signing
     kotlin("jvm") version "1.9.23"
+    // New Maven Central Publishing via Sonatype Central Portal
+    id("com.gradleup.nmcp") version "1.4.4"
+    id("com.gradleup.nmcp.aggregation") version "1.4.4"
 }
 
 group = "me.imageboss"
@@ -76,23 +79,6 @@ publishing {
             }
         }
     }
-
-    repositories {
-        // Maven Central (via OSSRH). Credentials are expected via environment variables.
-        maven {
-            name = "OSSRH"
-            url = uri(
-                if ((version as String).endsWith("SNAPSHOT"))
-                    "https://s01.oss.sonatype.org/content/repositories/snapshots/"
-                else
-                    "https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/"
-            )
-            credentials {
-                username = System.getenv("OSSRH_USERNAME")
-                password = System.getenv("OSSRH_PASSWORD")
-            }
-        }
-    }
 }
 
 signing {
@@ -104,4 +90,25 @@ signing {
         sign(publishing.publications["mavenJava"])
     }
 }
+
+// Configure New Maven Central Publishing (Nmcp) to use the Central Portal
+nmcpAggregation {
+    centralPortal {
+        // Create a token in https://central.sonatype.com/ and expose it via env vars
+        username = System.getenv("CENTRAL_PORTAL_USERNAME")
+            ?: error("CENTRAL_PORTAL_USERNAME is not set")
+        password = System.getenv("CENTRAL_PORTAL_PASSWORD")
+            ?: error("CENTRAL_PORTAL_PASSWORD is not set")
+
+        // Let the user release from the portal UI after validation
+        publishingType = "USER_MANAGED"
+        publicationName = "imageboss-java:${project.version}"
+    }
+}
+
+dependencies {
+    // Aggregate this project’s publications for Nmcp
+    nmcpAggregation(project(":"))
+}
+
 
