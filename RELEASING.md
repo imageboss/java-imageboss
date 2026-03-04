@@ -4,7 +4,7 @@ This document describes how to cut and publish a new release of `imageboss-java`
 
 ## Prerequisites
 
-- Java 11+ installed (recommended via [`asdf`](https://asdf-vm.com)):
+- Java 17+ installed (recommended via [`asdf`](https://asdf-vm.com)):
   - `asdf plugin add java`
   - `asdf install java <vendor-version>`
   - `asdf local java <vendor-version>`

@@ -9,9 +9,9 @@ group = "me.imageboss"
 version = "0.1.0-SNAPSHOT"
 
 java {
-    // Compile with a Java 17 toolchain but target Java 11 bytecode
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    // Java 17 as both source and target
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(17))
@@ -22,8 +22,8 @@ java {
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
     kotlinOptions {
-        // Generate Java 11 compatible bytecode to match Java compilation
-        jvmTarget = "11"
+        // Generate Java 17 compatible bytecode to match Java compilation
+        jvmTarget = "17"
     }
 }
 

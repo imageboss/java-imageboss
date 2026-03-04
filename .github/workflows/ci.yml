@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        java-version: [ '11', '17', '21' ]
+        java-version: [ '17', '21' ]
 
     steps:
       - name: Checkout
@@ -39,4 +39,5 @@ jobs:
         with:
           gradle-version: 9.3.1
           arguments: test --no-daemon
+
 

@@ -1,6 +1,6 @@
 # imageboss-java
 
-Java URL builder for [ImageBoss](https://imageboss.me), with Java 11+ and Kotlin support.
+Java URL builder for [ImageBoss](https://imageboss.me), with Java 17+ and Kotlin support.
 
 ## Installation
 
